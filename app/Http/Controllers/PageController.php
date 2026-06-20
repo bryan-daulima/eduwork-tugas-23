@@ -2,14 +2,23 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
+use App\Models\Product;
+
 class PageController extends Controller
 {
     /**
-     * Tampilkan halaman utama (home).
+     * Tampilkan halaman utama (home) beserta data kategori & produk.
      */
     public function home()
     {
-        return view('home');
+        // Ambil data kategori beserta produk-produknya
+        $categories = Category::withCount('products')->orderBy('name')->get();
+
+        // Ambil data produk terbaru beserta kategorinya
+        $products = Product::with('category')->latest()->take(8)->get();
+
+        return view('home', compact('categories', 'products'));
     }
 
     /**
