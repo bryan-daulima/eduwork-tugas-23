@@ -19,8 +19,16 @@ Route::get('/cart', [OrderController::class, 'cart'])->name('cart');
 Route::get('/checkout', [OrderController::class, 'checkout'])->name('checkout');
 
 // Master data: kategori & produk
-Route::resource('categories', CategoryController::class)->except('show');
-Route::resource('products', ProductController::class);
+
+// Kategori produk — halaman tambah & simpan (sesuai nama route tugas)
+Route::get('/product-category/create', [CategoryController::class, 'create'])->name('product-category.create');
+Route::post('/product-category', [CategoryController::class, 'store'])->name('product-category.store');
+Route::resource('categories', CategoryController::class)->except('show', 'create', 'store');
+
+// Produk — halaman tambah & simpan (sesuai nama route tugas)
+Route::get('/product/create', [ProductController::class, 'create'])->name('product.create');
+Route::post('/product', [ProductController::class, 'store'])->name('product.store');
+Route::resource('products', ProductController::class)->except('create', 'store');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware(['auth', 'verified'])

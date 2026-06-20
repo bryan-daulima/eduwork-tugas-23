@@ -5,7 +5,7 @@
 
     <div class="toolbar">
         <h2 style="margin:0;">Produk</h2>
-        <a href="{{ route('products.create') }}" class="btn btn-primary">+ Tambah Produk</a>
+        <a href="{{ route('product.create') }}" class="btn btn-primary">+ Tambah Produk</a>
     </div>
 
     @if ($products->isEmpty())

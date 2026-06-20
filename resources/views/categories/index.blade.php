@@ -5,7 +5,7 @@
 
     <div class="toolbar">
         <h2 style="margin:0;">Kategori</h2>
-        <a href="{{ route('categories.create') }}" class="btn btn-primary">+ Tambah Kategori</a>
+        <a href="{{ route('product-category.create') }}" class="btn btn-primary">+ Tambah Kategori</a>
     </div>
 
     @if ($categories->isEmpty())
