@@ -32,4 +32,11 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+// Area khusus Admin: dibatasi oleh middleware 'admin'
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', function () {
+        return 'Halaman Admin — hanya bisa diakses oleh user dengan role admin.';
+    })->name('dashboard');
+});
+
 require __DIR__.'/auth.php';
